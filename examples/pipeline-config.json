@@ -1,0 +1,51 @@
+{
+  "available_models": [
+    { "id": "claude-opus-4.6", "label": "Claude Opus 4.6", "tier": "complex", "best_for": "Deep analysis, complex reasoning, code generation" },
+    { "id": "claude-sonnet-4", "label": "Claude Sonnet 4", "tier": "balanced", "best_for": "Balanced speed/quality, moderate complexity" },
+    { "id": "gpt-4.1", "label": "GPT-4.1", "tier": "fast", "best_for": "Cost-efficient, simple tasks" }
+  ],
+  "agents": {
+    "analyzer": {
+      "agent_name": "My Pipeline Analyzer",
+      "default_model": "claude-opus-4.6",
+      "tier": "complex",
+      "description": "Analyzes requirements and produces a specification",
+      "primary_output": "spec.md",
+      "skip_conditions": []
+    },
+    "builder": {
+      "agent_name": "My Pipeline Builder",
+      "default_model": "claude-sonnet-4",
+      "tier": "balanced",
+      "description": "Implements the specification in code",
+      "primary_output": "implementation_manifest.md",
+      "skip_conditions": []
+    },
+    "verifier": {
+      "agent_name": "My Pipeline Verifier",
+      "default_model": "claude-sonnet-4",
+      "tier": "balanced",
+      "description": "Verifies the implementation against the specification",
+      "primary_output": "verification_report.md",
+      "skip_conditions": []
+    }
+  },
+  "pipeline_variants": {
+    "full": {
+      "label": "Full Pipeline",
+      "agents": ["analyzer", "builder", "verifier"],
+      "description": "Run all agents in sequence"
+    },
+    "quick": {
+      "label": "Quick Pipeline",
+      "agents": ["builder", "verifier"],
+      "description": "Skip analysis, go straight to build and verify"
+    },
+    "analysis_only": {
+      "label": "Analysis Only",
+      "agents": ["analyzer"],
+      "description": "Only run the analyzer"
+    }
+  },
+  "default_variant": "full"
+}

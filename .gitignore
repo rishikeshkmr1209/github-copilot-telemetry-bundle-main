@@ -1,0 +1,10 @@
+# Runtime state (auto-created by scripts and hooks)
+.pids/
+.logs/
+.prom-data/
+.hook-state/
+.timestamps/
+.bin/
+.DS_Store
+__pycahche__/
+*.pyc

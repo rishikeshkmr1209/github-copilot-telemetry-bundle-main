@@ -1,0 +1,55 @@
+{
+  "name": "copilot-agents-observability",
+  "version": "1.0.0",
+  "description": "Reusable OpenTelemetry + Prometheus observability bundle for VS Code Copilot agent pipelines",
+  "license": "MIT",
+  "components": {
+    "hooks": {
+      "observability-hook": "hooks/observability-hook.py",
+      "otel-hook": "hooks/otel-hook.py",
+      "hook-failure-report": "hooks/hook-failure-report.py"
+    },
+    "config": {
+      "otel-collector": "config/otel-collector-config.yml",
+      "prometheus": "config/prometheus.yml"
+    },
+    "scripts": {
+      "install-deps": "scripts/install-deps.py",
+      "start": "scripts/start.sh",
+      "stop": "scripts/stop.sh",
+      "status": "scripts/status.sh"
+    }
+  },
+  "requirements": {
+    "python": ">=3.9",
+    "os": ["darwin", "linux"],
+    "binaries": ["otelcol-contrib", "prometheus"]
+  },
+  "binary_versions": {
+    "otelcol-contrib": "0.151.0",
+    "prometheus": "3.4.1"
+  },
+  "ports": {
+    "otlp_grpc": 4317,
+    "otlp_http": 4318,
+    "prometheus_metrics": 8889,
+    "prometheus_ui": 9090,
+    "otel_health": 13133
+  },
+  "configuration": {
+    "file": "observability-config.json",
+    "schema": {
+      "project_name": "string — Name used in log prefixes and report headers",
+      "observability_dir": "string — Relative path to the observability runtime directory (default: .github/observability)",
+      "hooks_dir": "string — Relative path where hooks are installed (default: .github/hooks)",
+      "outputs_dir": "string — Relative path for telemetry reports (default: outputs/)",
+      "agent_prefixes": "string[] — Agent name prefixes to track (e.g. ['Agentic Flow 0', ...])",
+      "feature_id_source": "string — How to resolve feature_id: 'file' (reads from state file), 'env' (from $FEATURE_ID), 'auto' (scan outputs dir)",
+      "model_cost_rates": "object — Default per-model token pricing { model: { input: usd_per_1M, output: usd_per_1M } }",
+      "prometheus_url": "string — Prometheus URL (default: http://localhost:9090)",
+      "health_checks": "object[] — Array of { name, url } for service health checks",
+      "log_retention": "number — Number of log file rotations to keep (default: 3)",
+      "timezone": "string — Timezone for log timestamps (default: UTC)"
+    }
+  }
+}
